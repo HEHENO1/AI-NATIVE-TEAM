@@ -1,0 +1,70 @@
+# ==============================================
+# AI-NATIVE-TEAM .gitignore
+# ==============================================
+
+# --- 环境与密钥 ---
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+.eggs/
+*.egg-info/
+dist/
+build/
+*.whl
+
+# --- Streamlit / Streamlit 运行产物 ---
+.streamlit/secrets.toml
+.streamlit/.cache
+
+# --- 项目生成内容 ---
+output/
+!output/.gitkeep
+
+# --- IDE / 编辑器 ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- 测试 / 覆盖率 ---
+htmlcov/
+.coverage
+.coverage.*
+.pytest_cache/
+.cache/
+.tox/
+.nox/
+
+# --- Lint / Format ---
+.ruff_cache/
+.mypy_cache/
+*.lint
+*.log
+
+# --- 临时文件 ---
+*.tmp
+*.temp
+*.bak
+*.orig
+*---
+
+# --- 压缩包 ---
+*.zip
+*.tar.gz
+*.rar

@@ -1,0 +1,81 @@
+# AI-NATIVE-TEAM 配置文件
+
+# LLM 配置
+llm:
+  # 提供商: openai | deepseek | anthropic | zhipu | local
+  provider: "zhipu"
+
+  # 模型名称
+  model: "glm-4.7"
+
+  # API Key 环境变量名（从环境变量读取，保证安全）
+  # ⚠️ 请在 .env 文件或系统环境变量中设置实际 API Key
+  api_key_env: "ZHIPU_API_KEY"
+
+  # API Base URL（可选，用于代理或自定义endpoint）
+  base_url: "https://open.bigmodel.cn/api/paas/v4"
+
+  # Temperature 设置
+  temperature: 0.7
+
+  # 最大 Token 数
+  max_tokens: 8192
+
+  # 降级配置（当主 LLM 失败时的备选）
+  fallback:
+    enabled: true
+    provider: "deepseek"
+    model: "deepseek-chat"
+    api_key_env: "DEEPSEEK_API_KEY"
+
+# 工作流配置
+workflow:
+  # 默认模式: full（完整流程）| selective（可跳过）
+  default_mode: "full"
+
+  # 自动批准人工审批关卡
+  auto_approve_human_gate: false
+
+  # 各阶段超时时间（秒）
+  phase_timeout:
+    init: 120
+    spec: 300
+    plan: 180
+    execute: 600
+    review: 180
+    test: 300
+    verify: 120
+    deploy: 120
+
+# 输出目录配置
+output:
+  # 项目输出根目录
+  root: "./output"
+
+  # 文档目录名
+  docs_dir: "docs"
+
+  # 代码目录名
+  src_dir: "src"
+
+  # 测试目录名
+  tests_dir: "tests"
+
+# 可观测性配置
+observability:
+  # 记录详细决策日志
+  log_decisions: true
+
+  # 统计 Token 消耗
+  track_token_usage: true
+
+  # 记录各阶段耗时
+  track_phase_timings: true
+
+# 工具配置
+tools:
+  # 代码执行沙箱模式: sandbox | safe | disabled
+  sandbox_mode: "sandbox"
+
+  # Git 操作启用
+  git_enabled: true
